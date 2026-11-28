@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: LibraryManagement
+  datasource:
+    url: jdbc:postgresql://localhost:5433/library_db
+    username: postgres
+    password: 123456
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+
+  messages:
+    basename:
+      - messages
+    encoding: utf-8
+    cache-duration: 3600
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    callback-locations: classpath:db/migration
+
+application:
+  security:
+    jwt:
+      secret-key: sepehri_far_must_be_at_least_32_chars
